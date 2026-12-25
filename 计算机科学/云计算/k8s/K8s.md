@@ -132,9 +132,9 @@ Pod 通常不会被直接创建，而是通过 Deployment 等控制器来管理�
 容器组 (Pod) 的设计主要是为了解决应用间的紧密协作和资源共享问题。
 容器组可以挂载一组存储卷 (挂载点)。卷不只用于持久化，也可用于 `emptyDir` 临时交换、ConfigMap/Secret 投射、日志旁路收集等场景。真正需要跨 Pod 生命周期保留的数据，应使用 PersistentVolume / PersistentVolumeClaim 等持久化机制。
 ## 生命状态
-![](assets/K8s/file-20261225164229243.png)
+![](assets/K8s/file-20261225164812720.png)
 ### 生命周期与重启策略
-![](assets/K8s/file-20261225164229245.png)
+![](assets/K8s/file-20261225164812725.png)
 
 ## Node
 运行 Pod 的物理机或虚拟机。
@@ -278,7 +278,7 @@ spec:
 ## Namespace
 用于多租户资源隔离。
 ## 和Docker的概念对比
-![](assets/K8s/file-20261225164229242.png)
+![](assets/K8s/file-20261225164812714.png)
 # 架构
 Kubernetes 也是 C/S 架构，由 **Control Plane (控制平面)** 和 **Worker Node (工作节点)** 组成：
 
@@ -302,7 +302,7 @@ topologySpreadConstraints
 Node 信息 Pod 信息 Deployment 信息 Service 信息 ConfigMap Secret Namespace RBAC 集群配置 ……
 - controller-manager：Kubernetes 的“巡检 + 自动纠偏系统”。
 - kube-proxy：Kubernetes Service 网络转发。
-![](assets/K8s/file-20261225164229247.png)
+![](assets/K8s/file-20261225164812726.png)
 ```
                   Kubernetes Cluster
 
