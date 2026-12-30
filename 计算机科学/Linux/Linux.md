@@ -527,7 +527,7 @@ Linux判断UID=0，就代表root
 ### GID
 用户在创建时默认会创建同名的group。
 Linux不需要每个文件都配置几百个用户，所以有用户组（GID）的概念，一个文件可以被所属组下面所有人访问。
-![](assets/Linux/file-20260709085820807.png)
+![](assets/Linux/file-20261230144418866.png)
 ### Owner
 权限的组成：
 -rwxr-xr-x
