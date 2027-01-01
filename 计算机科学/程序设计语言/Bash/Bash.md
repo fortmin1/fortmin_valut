@@ -263,3 +263,16 @@ abc.txt abc.txt.txt
 $ ls a!(b).txt
 a.txt abb.txt ac.txt
 ```
+## shopt 命令
+`shopt`命令可以调整 Bash 的行为。它有好几个参数跟通配符扩展有关。
+`shopt`命令的使用方法如下。
+```sh
+# 打开某个参数
+$ shopt -s [optionname]
+
+# 关闭某个参数
+$ shopt -u [optionname]
+
+# 查询某个参数关闭还是打开
+$ shopt [optionname]
+```
