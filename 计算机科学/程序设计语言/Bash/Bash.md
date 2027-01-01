@@ -35,6 +35,9 @@ Shell 接收到用户输入的命令以后，会根据空格将用户的输入�
 - 变量扩展
 - 子命令扩展
 - 算术扩展
+文件名扩展：
+文件名扩展失败就会原样输出
+花括号扩展
 ## 波浪线扩展
 波浪线`~`会自动扩展成当前用户的主目录。
 ```sh
@@ -236,3 +239,27 @@ $ echo [![:digit:]]*
 - `+(pattern-list)`：模式匹配一次或多次。
 - `@(pattern-list)`：只匹配一次模式。
 - `!(pattern-list)`：匹配给定模式以外的任何内容。
+```sh
+$ ls abc?(.)txt
+abctxt abc.txt
+```
+上面例子中，`?(.)`匹配零个或一个点。
+```sh
+$ ls abc?(def)
+abc abcdef
+```
+上面例子中，`?(def)`匹配零个或一个`def`。
+```sh
+$ ls abc@(.txt|.php)
+abc.php abc.txt
+```
+上面例子中，`@(.txt|.php)`匹配文件有且只有一个`.txt`或`.php`后缀名。
+```sh
+$ ls abc+(.txt)
+abc.txt abc.txt.txt
+```
+上面例子中，`+(.txt)`匹配文件有一个或多个`.txt`后缀名。
+```sh
+$ ls a!(b).txt
+a.txt abb.txt ac.txt
+```
