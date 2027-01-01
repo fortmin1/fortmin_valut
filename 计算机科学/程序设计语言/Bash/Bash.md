@@ -230,3 +230,9 @@ $ echo $((2 + 2))
 $ echo [![:digit:]]*
 ```
 ## 量词语法
+量词语法有下面几个。
+- `?(pattern-list)`：模式匹配零次或一次。
+- `*(pattern-list)`：模式匹配零次或多次。
+- `+(pattern-list)`：模式匹配一次或多次。
+- `@(pattern-list)`：只匹配一次模式。
+- `!(pattern-list)`：匹配给定模式以外的任何内容。
