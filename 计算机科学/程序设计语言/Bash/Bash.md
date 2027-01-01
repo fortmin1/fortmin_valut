@@ -98,3 +98,43 @@ a.txt
 ```
 方括号扩展还有两种变体：`[^...]`和`[!...]`。它们表示匹配不在方括号里面的字符。
 ## [start-end] 扩展
+方括号扩展有一个简写形式`[start-end]`，表示匹配一个连续的范围。比如，`[a-c]`等同于`[abc]`，`[0-9]`匹配`[0123456789]`。
+```sh
+# 存在文件 a.txt、b.txt 和 c.txt
+$ ls [a-c].txt
+a.txt
+b.txt
+c.txt
+
+# 存在文件 report1.txt、report2.txt 和 report3.txt
+$ ls report[0-9].txt
+report1.txt
+report2.txt
+report3.txt
+...
+```
+下面是一些常用简写的例子。
+- `[a-z]`：所有小写字母。
+- `[a-zA-Z]`：所有小写字母与大写字母。
+- `[a-zA-Z0-9]`：所有小写字母、大写字母与数字。
+- `[abc]*`：所有以`a`、`b`、`c`字符之一开头的文件名。
+- `program.[co]`：文件`program.c`与文件`program.o`。
+- `BACKUP.[0-9][0-9][0-9]`：所有以`BACKUP.`开头，后面是三个数字的文件名。
+这种简写形式有一个否定形式`[!start-end]`，表示匹配不属于这个范围的字符。比如，`[!a-zA-Z]`表示匹配非英文字母的字符。
+```sh
+$ ls report[!1–3].txt
+report4.txt report5.txt
+```
+## 大括号扩展
+大括号扩展`{...}`表示分别扩展成大括号里面的所有值，各个值之间使用逗号分隔。比如，`{1,2,3}`扩展成`1 2 3`。
+```sh
+$ echo {1,2,3}
+1 2 3
+
+$ echo d{a,e,i,u,o}g
+dag deg dig dug dog
+
+$ echo Front-{A,B,C}-Back
+Front-A-Back Front-B-Back Front-C-Back
+```
+注意，大括号扩展不是文件名扩展。它会扩展成所有给定的值，而不管是否有对应的文件存在。
