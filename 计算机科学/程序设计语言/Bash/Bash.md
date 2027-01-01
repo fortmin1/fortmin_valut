@@ -138,3 +138,32 @@ $ echo Front-{A,B,C}-Back
 Front-A-Back Front-B-Back Front-C-Back
 ```
 注意，大括号扩展不是文件名扩展。它会扩展成所有给定的值，而不管是否有对应的文件存在。
+逗号前面可以没有值，表示扩展的第一项为空。
+```sh
+$ cp a.log{,.bak}
+
+# 等同于
+# cp a.log a.log.bak
+```
+大括号也可以与其他模式联用，并且总是先于其他模式进行扩展。
+```sh
+$ echo /bin/{cat,b*}
+/bin/cat /bin/b2sum /bin/base32 /bin/base64 ... ...
+
+# 基本等同于
+$ echo /bin/cat;echo /bin/b*
+```
+大括号可以用于多字符的模式，方括号不行（只能匹配单字符）。
+```sh
+$ echo {cat,dog}
+cat dog
+```
+由于大括号扩展`{...}`不是文件名扩展，所以它总是会扩展的。这与方括号扩展`[...]`完全不同，如果匹配的文件不存在，方括号就不会扩展。这一点要注意区分。
+```
+# 不存在 a.txt 和 b.txt
+$ echo [ab].txt
+[ab].txt
+
+$ echo {a,b}.txt
+a.txt b.txt
+```
