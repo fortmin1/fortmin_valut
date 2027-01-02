@@ -71,7 +71,33 @@ nginx  # 等同于 nginx:latest
 
 # 数据管理
 ## 数据卷
-
 ![](assets/Docker/file-20261225164805991.png)
+### 基本操作
+```sh
+$ docker volume create my-vol
+$ docker volume ls
+DRIVER    VOLUME NAME
+local     my-vol
+local     postgres_data
+local     redis_data
+$ docker volume inspect my-vol
+[
+    {
+        "CreatedAt": "2026-01-15T10:00:00Z",
+        "Driver": "local",
+        "Labels": null,
+        "Mountpoint": "/var/lib/docker/volumes/my-vol/_data",
+        "Name": "my-vol",
+        "Options": null,
+        "Scope": "local"
+    }
+]
+```
+### 挂载数据卷
+```sh
+$ docker run -d \
+    -v my-vol:/usr/share/nginx/html \
+    nginx:1.30-alpine
+```
 ## 挂载主机目录
 ## tmpfs挂载
