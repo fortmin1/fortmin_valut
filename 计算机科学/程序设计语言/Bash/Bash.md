@@ -572,3 +572,14 @@ ${variable%pattern}
 # 删除最长匹配（贪婪匹配）的部分，返回剩余部分
 ${variable%%pattern}
 ```
+**（3）任意位置的模式匹配。**
+以下两种语法可以检查字符串内部，是否匹配给定的模式。如果匹配成功，就删除匹配的部分，换成其他的字符串返回。原始变量不会发生变化。
+```sh
+# 如果 pattern 匹配变量 variable 的一部分，
+# 最长匹配（贪婪匹配）的那部分被 string 替换，但仅替换第一个匹配
+${variable/pattern/string}
+
+# 如果 pattern 匹配变量 variable 的一部分，
+# 最长匹配（贪婪匹配）的那部分被 string 替换，所有匹配都替换
+${variable//pattern/string}
+```
