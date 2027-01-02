@@ -583,3 +583,11 @@ ${variable/pattern/string}
 # 最长匹配（贪婪匹配）的那部分被 string 替换，所有匹配都替换
 ${variable//pattern/string}
 ```
+这个语法还有两种扩展形式。
+```sh
+# 模式必须出现在字符串的开头
+${variable/#pattern/string}
+
+# 模式必须出现在字符串的结尾
+${variable/%pattern/string}
+```
