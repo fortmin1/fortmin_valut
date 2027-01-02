@@ -409,3 +409,13 @@ $ myvar=USER
 $ echo ${!myvar}
 ruanyf
 ```
+## 删除变量
+`unset`命令用来删除一个变量。
+```sh
+unset NAME
+```
+删除一个变量，也可以将这个变量设成空字符串。
+```sh
+$ foo=''
+$ foo=
+```
