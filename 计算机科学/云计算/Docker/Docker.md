@@ -74,12 +74,15 @@ nginx  # 等同于 nginx:latest
 ![](assets/Docker/file-20261225164805991.png)
 ### 基本操作
 ```sh
+## 创建数据卷
 $ docker volume create my-vol
+## 列出所有数据卷
 $ docker volume ls
 DRIVER    VOLUME NAME
 local     my-vol
 local     postgres_data
 local     redis_data
+## 查看数据卷详情
 $ docker volume inspect my-vol
 [
     {
@@ -92,6 +95,10 @@ $ docker volume inspect my-vol
         "Scope": "local"
     }
 ]
+## 删除指定数据卷（仍被容器引用时会报错）
+$ docker volume rm my-vol
+## 删除容器时同时删除其匿名卷（命名卷不受影响）
+$ docker rm -v container_name
 ```
 ### 挂载数据卷
 ```sh
