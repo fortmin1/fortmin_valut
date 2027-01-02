@@ -1,31 +1,23 @@
 # 容器技术
-![](assets/Docker/file-20270102135501176.png)
-chroot：
-chroot可以给进程绑定一个专属的根目录，
-让程序只能在根目录的范围内读写文件
-LXC：Linux container
-独立文件系统、设备、网络、CPU等底层资源
-被称为 **操作系统层虚拟化（OS-level virtualization）**
-Docker：结合chroot和lxc的优点
-k8s
 # Docker简介
 ## Docker 技术基础
 Docker 使用 [Go 语言](https://golang.google.cn/)开发，基于 Linux 内核的以下技术：
 - [**Namespace**](https://en.wikipedia.org/wiki/Linux_namespaces)：实现资源隔离 (进程、网络、文件系统等)
 - [**Cgroups**](https://zh.wikipedia.org/wiki/Cgroups)：实现资源限制 (CPU、内存、I/O 等)
 - [**Union FS**](https://en.wikipedia.org/wiki/Union_mount)：实现分层存储 (如 OverlayFS)
+- chroot：给进程绑定一个专属的根目录，让程序只能在根目录的范围内读写文件
+- LXC：Linux container，独立文件系统、设备、网络、CPU等底层资源，被称为 **操作系统层虚拟化（OS-level virtualization）**
+- Docker：结合chroot和lxc的优点
 ## Docker 架构演进
 Docker 的底层实现经历了多次演进：
 - **LXC** (2013)：Docker 最初基于 Linux Containers
 - **libcontainer** (2014，v0.7)：Docker 自研的容器运行时
 - **runC** (2015，v1.11)：捐献给 OCI 的标准容器运行时
 - **containerd**：高级容器运行时，管理容器生命周期
-![](https://yeasy.gitbook.io/docker_practice/~gitbook/image?url=https%3A%2F%2F1881212762-files.gitbook.io%2F%7E%2Ffiles%2Fv0%2Fb%2Fgitbook-x-prod.appspot.com%2Fo%2Fspaces%252F-M5xTVjmK7ax94c8ZQcm%252Fuploads%252Fgit-blob-3c8c0ee67738b03dd969f9ea43d83e193d463c5b%252Fdocker-on-linux.png%3Falt%3Dmedia&width=768&dpr=3&quality=100&sign=c4a7fbe2&sv=2)
-
 Docker 架构
 > `runc` 是一个 Linux 命令行工具，用于根据 [OCI 容器运行时规范](https://github.com/opencontainers/runtime-spec)创建和运行容器。
 > `containerd` 是一个守护程序，它管理容器生命周期，提供了在一个节点上执行容器和管理镜像的最小功能集。
-
+![](assets/Docker/file-20270102140847258.png)
 # 基本概念
 **Docker** 包括三个基本概念：
 - **镜像** (`Image`)：Docker 镜像是一个特殊的文件系统，除了提供容器运行时所需的程序、库、资源、配置等文件外，还包含了一些为运行时准备的一些配置参数 (如匿名卷、环境变量、用户等)。镜像不包含任何动态数据，其内容在构建之后也不会被改变。
@@ -38,7 +30,6 @@ Docker 架构
 对于 Linux 而言，内核启动后会挂载 `root` 文件系统来提供用户空间支持。**Docker 镜像** 本质上就是一个 `root` 文件系统。
 例如，官方镜像 `ubuntu:24.04` 包含了一套完整的 Ubuntu 24.04 最小系统的 root 文件系统——但 **不包含 Linux 内核** (因为容器共享宿主机的内核)。
 ### 镜像的组成部分
-
 Docker 镜像是一个特殊的文件系统，包含：
 
 | 内容类型     | 示例                      |
@@ -74,7 +65,6 @@ nginx  # 等同于 nginx:latest
 | **从 Dockerfile 构建** | 自定义镜像        | docker build -t myapp . |
 | **从容器提交**           | 保存容器状态 (不推荐) | docker commit           |
 | **从文件导入**           | 离线传输         | docker load < image.tar |
-
 
 ## 容器
 ## 仓库
