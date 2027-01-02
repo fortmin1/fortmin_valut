@@ -99,6 +99,12 @@ $ docker volume inspect my-vol
 $ docker volume rm my-vol
 ## 删除容器时同时删除其匿名卷（命名卷不受影响）
 $ docker rm -v container_name
+## 查看未被任何容器使用的数据卷，包括命名卷
+$ docker volume ls -f dangling=true
+## 删除未使用的匿名卷
+$ docker volume prune
+## 删除所有未使用的卷，包括命名卷
+$ docker volume prune -a
 ```
 ### 挂载数据卷
 ```sh
