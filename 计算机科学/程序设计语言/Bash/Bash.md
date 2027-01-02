@@ -476,6 +476,7 @@ bash
 （6）`$-`
 `$-`为当前 Shell 的启动参数。
 ```sh
+
 $ echo $-
 himBHs
 ```
