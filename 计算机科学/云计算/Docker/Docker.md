@@ -52,8 +52,7 @@ Docker 镜像是一个特殊的文件系统，包含：
 ### 分层存储
 ### 镜像的标识
 格式：`[Registry/][Namespace/]Repository[:Tag|@Digest]`
-
-```
+```yml
 ## 完整格式
 
 registry.example.com/myproject/myapp:v1.2.3
