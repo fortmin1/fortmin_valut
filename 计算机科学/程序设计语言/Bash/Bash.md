@@ -1,3 +1,10 @@
+几个需要区分的命令：
+set,declare
+shopt
+env
+printenv
+type
+file
 # 基本语法
 ## type命令
 如果要查看一个命令的所有定义，可以使用`type`命令的`-a`参数
@@ -590,4 +597,13 @@ ${variable/#pattern/string}
 
 # 模式必须出现在字符串的结尾
 ${variable/%pattern/string}
+```
+## 改变大小写
+下面的语法可以改变变量的大小写。
+```sh
+# 转为大写
+${varname^^}
+
+# 转为小写
+${varname,,}
 ```
