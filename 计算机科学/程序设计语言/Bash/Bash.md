@@ -355,7 +355,7 @@ a.txt  sub1/b.txt  sub1/sub2/c.txt
 ```
 # 变量
 ## 环境变量
-环境变量是 Bash 环境自带的变量，进入 Shell 时已经定义好了（被export），可以直接使用。它们通常是系统定义好的，也可以由用户从父 Shell 传入子 Shell。
+环境变量是 Bash 环境自带的变量，进入 Shell 时已经定义好了，可以直接使用。它们通常是系统定义好的，也可以由用户从父 Shell 传入子 Shell。
 `env`命令或`printenv`命令，可以显示所有环境变量。
 ```sh
 $ env
