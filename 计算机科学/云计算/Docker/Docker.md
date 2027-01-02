@@ -101,5 +101,7 @@ $ docker run -d \
 ```
 如果镜像在挂载点已有文件，挂载后看到的内容取决于[挂载类型和卷是否为空](https://docs.docker.com/engine/storage/volumes/#mounting-a-volume-over-existing-data)：
 ![](assets/Docker/file-20270102235250079.png)
+上面这几种情况保证了挂载后宿主机和容器对应的挂载目录看到的内容是完全一致的。
+同时，**Docker 数据卷（Volume）和绑定挂载（Bind Mount）并不是靠“后台同步任务”复制文件，而是让宿主机和容器直接指向同一份底层存储/目录**。因此，在 **Linux 原生环境**下，双向变更都是**立刻可见**的，且挂载点内容是**强一致**的；
 ## 挂载主机目录
 ## tmpfs挂载
