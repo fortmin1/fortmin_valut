@@ -99,5 +99,7 @@ $ docker run -d \
     -v my-vol:/usr/share/nginx/html \
     nginx:1.30-alpine
 ```
+如果镜像在挂载点已有文件，挂载后看到的内容取决于[挂载类型和卷是否为空](https://docs.docker.com/engine/storage/volumes/#mounting-a-volume-over-existing-data)：
+![](assets/Docker/file-20270102235250079.png)
 ## 挂载主机目录
 ## tmpfs挂载
